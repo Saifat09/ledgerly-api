@@ -1,0 +1,5 @@
+# Changes to infrastructure, the pipeline and the container need an expert reviewer.
+# In the full Ledgerly organisation these map to teams, e.g. @ledgerly/platform.
+/infra/               @Saifat09
+/.github/             @Saifat09
+/Dockerfile           @Saifat09
