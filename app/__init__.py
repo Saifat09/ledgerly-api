@@ -15,4 +15,7 @@ def create_app() -> Flask:
         # Returning the version lets anyone trace a running container back to its Git tag.
         return jsonify(status="ok", version=os.environ.get("APP_VERSION", "dev"))
 
+    from app.invoices import bp as invoices_bp
+
+    app.register_blueprint(invoices_bp)
     return app
