@@ -1,11 +1,11 @@
 # Stage 1: build wheels with full toolchain
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY requirements.txt .
 RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
 # Stage 2: minimal non-root runtime image
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION} \
     PYTHONDONTWRITEBYTECODE=1 \
